@@ -1,0 +1,31 @@
+metricbeat.config.modules:
+  path: ${path.config}/modules.d/*.yml
+  reload.enabled: false
+
+setup.kibana:
+  host: "kibana:5601"
+
+output.elasticsearch:
+  hosts: ["elasticsearch:9200"]
+
+metricbeat.modules:
+- module: aws
+  period: 300s
+  access_key_id: 
+  secret_access_key: 
+  regions:
+    - eu-west-3
+  metrics:
+    - namespace: AWS/RDS
+      metricname:
+        - CPUUtilization
+        - DatabaseConnections
+        - FreeStorageSpace
+        - FreeableMemory
+        - ReadIOPS
+        - WriteIOPS
+        - DiskQueueDepth
+      dimensions:
+        - name: DBInstanceIdentifier
+          value: 
+      statistic_sets: true
